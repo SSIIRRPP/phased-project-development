@@ -1,0 +1,16 @@
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Editor / IDE
+.idea/
+.vscode/
+
+# Eval / test workspaces produced by skill-creator
+*-workspace/
+iteration-*/
+
+# Local environment
+.env
+.env.local

@@ -1,0 +1,26 @@
+{
+  "skill_name": "phased-project-development",
+  "_description": "Test prompts for evaluating triggering and quality of the phased-project-development skill. Each prompt is realistic — the kind of thing a real user would actually type when starting a new project. Prompts intentionally mix English and Spanish to cover the multi-language nature of the skill (the produced docs match the user's language).",
+  "evals": [
+    {
+      "id": 1,
+      "name": "rss-parser-library",
+      "prompt": "I want to build an npm library to parse RSS and Atom feeds. It'll be open source, TypeScript, with tests. It needs to support at least RSS 2.0 and Atom 1.0. I'd like a simple API like `parse(url)` that returns a typed structure. Help me structure it — I don't know where to start. What do I do first, how do I organize it? I'll publish it to npm when it's ready.",
+      "expected_output": "The skill should activate and run a Phase 0 conversation that identifies the project type (already stated by user: library), confirms stack (TS + Node + Vitest typically), confirms distribution (npm), and proposes a master plan with phases like: API design → Core implementation → Tests → Docs → Release. It should NOT assume cloud infra, i18n, or design handoff. It should create or propose creating docs/plans/00-overview.md + phase-NN-*.md + CLAUDE.md + CHANGELOG.md with the two-commit-per-phase convention. Output language: English (matching user).",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "heroku-to-aws-migration",
+      "prompt": "Tenemos en mi empresa una app monolítica en Heroku (Rails 7) con Postgres y Redis. Cuesta una pasta y queremos pasarla a AWS — ECS o Lambda, no estoy seguro. Son varios servicios (web, worker de Sidekiq, scheduler), pero todos en el mismo monolito Rails. La queremos migrar sin downtime si es posible. Cómo lo abordamos? Por dónde empiezo?",
+      "expected_output": "The skill should activate and recognize this is a MIGRATION, not a new project. Phase 0 should ask for context: current traffic, downtime constraints, acceptable cutover window, AWS budget, available team. The master plan should propose migration-shaped phases like: Audit of current Heroku, ECS vs Lambda decision, Containerization, Postgres migration (RDS), Redis migration (ElastiCache), Parallel deploy, Cutover with rollback plan, Cleanup. Each phase with its doc, explicit rollback plan in the cutover phase, and anticipated stumbles. Output language: Spanish (matching user).",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "restaurant-landing",
+      "prompt": "Voy a montar una web para un restaurante de un amigo, en Barcelona. Es una landing simple: home con fotos del local, sección de menú, sobre nosotros, reservas (que llevan a TheFork por ahora) y contacto. Le diseñé un mockup en Figma. Quiere algo elegante. ES y CA. Cómo lo planteamos? No tengo prisa, prefiero hacerlo bien.",
+      "expected_output": "The skill should activate and run Phase 0 asking about stack (suggest TanStack Start or Next.js for SSG), hosting (Vercel, Netlify, Firebase), forms (if any for contact), i18n (ES + CA), and design (mentioned Figma — propose intermediate phase phase-02b-design-handoff.md). The master plan should include phases like: Bootstrap, Foundation, Design handoff (intermediate), Static pages, Menu section, Contact, SEO + polish, Hosting + domain. Two-commit-per-phase convention included. Should NOT assume hosted CMS or complex Cloud Functions if not needed. Output language: Spanish (matching user)."
+    }
+  ]
+}

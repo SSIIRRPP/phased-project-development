@@ -1,0 +1,116 @@
+{
+  "_description": "Snippets of scripts for package.json — copy the ones that fit into the project's root package.json. Names follow the convention the pre-commit hook expects (lint, typecheck, build, format:check).",
+
+  "_variants": {
+    "node-yarn-turbo-monorepo": {
+      "_when": "Turborepo monorepo + Yarn 4. Pattern used in Marquez Gestor.",
+      "scripts": {
+        "dev": "turbo run dev",
+        "build": "turbo run build",
+        "lint": "turbo run lint",
+        "typecheck": "turbo run typecheck",
+        "test": "turbo run test",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "prepare": "husky"
+      }
+    },
+
+    "node-yarn-single-package": {
+      "_when": "Simple repo (single package) with Yarn.",
+      "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview",
+        "lint": "eslint .",
+        "typecheck": "tsc --noEmit",
+        "test": "vitest run",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "prepare": "husky"
+      }
+    },
+
+    "node-npm-next": {
+      "_when": "Next.js repo with npm.",
+      "scripts": {
+        "dev": "next dev",
+        "build": "next build",
+        "start": "next start",
+        "lint": "next lint",
+        "typecheck": "tsc --noEmit",
+        "test": "vitest run",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "prepare": "husky"
+      }
+    },
+
+    "node-pnpm-monorepo": {
+      "_when": "Monorepo with pnpm workspaces.",
+      "scripts": {
+        "dev": "pnpm -r --parallel dev",
+        "build": "pnpm -r build",
+        "lint": "pnpm -r lint",
+        "typecheck": "pnpm -r typecheck",
+        "test": "pnpm -r test",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "prepare": "husky"
+      }
+    },
+
+    "bun-app": {
+      "_when": "App with Bun as runtime and package manager.",
+      "scripts": {
+        "dev": "bun run --watch src/index.ts",
+        "build": "bun build src/index.ts --outdir dist",
+        "lint": "bunx eslint .",
+        "typecheck": "bunx tsc --noEmit",
+        "test": "bun test",
+        "format": "bunx prettier --write .",
+        "format:check": "bunx prettier --check .",
+        "prepare": "husky"
+      }
+    },
+
+    "library-publish": {
+      "_when": "Library that gets published to npm. Add ONLY the missing ones on top of one of the variants above.",
+      "scripts": {
+        "build:lib": "tsup src/index.ts --format esm,cjs --dts",
+        "release": "yarn build:lib && yarn changeset publish",
+        "changeset": "changeset",
+        "version": "changeset version"
+      }
+    }
+  },
+
+  "_devDependencies_minimum": {
+    "_description": "Minimum devDependencies assumed by the scripts above. Versions as of March 2026; adjust at bootstrap closure.",
+    "prettier": "^3.3.0",
+    "husky": "^9.1.0",
+    "@types/node": "^20.14.0",
+    "typescript": "^5.5.0",
+    "eslint": "^9.0.0",
+    "vitest": "^2.0.0"
+  },
+
+  "_setup_steps": [
+    "1. Install husky: yarn add -D husky (or equivalent)",
+    "2. Initialize husky: yarn husky (creates .husky/)",
+    "3. Copy assets/husky-pre-commit-check-only.sh to .husky/pre-commit",
+    "4. chmod +x .husky/pre-commit",
+    "5. Add the scripts of the matching variant to the root package.json",
+    "6. Create .prettierrc or prettier.config.js with the project config",
+    "7. Create .prettierignore with what should not be formatted",
+    "8. Test: edit a file, run a commit — the hook must run the 4 checks"
+  ],
+
+  "_anti_patterns": [
+    "❌ Pre-commit hook with prettier --write — silent, normalizes changes without review",
+    "❌ Scripts with names different from what the hook expects (lint vs lint:fix, etc.)",
+    "❌ Omitting format:check script — the hook fails with confusing error",
+    "❌ Mixing lint:fix inside lint — follow the check-only pattern",
+    "❌ Omitting prepare: husky — new devs don't install hooks automatically"
+  ]
+}
