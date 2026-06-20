@@ -1,0 +1,97 @@
+# Python pre-commit config — check-only.
+#
+# This file is a `.pre-commit-config.yaml` for Python projects using the
+# pre-commit framework (https://pre-commit.com/).
+#
+# To install:
+#   1. Install the framework:    pipx install pre-commit  (or pip install --user pre-commit)
+#   2. Copy this file to:        .pre-commit-config.yaml   at the repo root
+#   3. Register the hook:        pre-commit install
+#   4. (Optional) Run on all:    pre-commit run --all-files
+#
+# Defaults below use ruff for format check + lint and mypy for type
+# check. If your project uses black/flake8/pylint, replace the relevant
+# entries (commented variants at the end).
+#
+# IMPORTANT: ruff-format uses --check, NOT --fix. Same philosophy as the
+# Node variant — the hook detects, the developer fixes manually.
+
+repos:
+  # 1. Format check — ruff format in check-only mode
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.6.9  # pin to a known good version; bump deliberately
+    hooks:
+      - id: ruff-format
+        args: [--check]
+      - id: ruff
+        # Lint — no --fix flag, detection only
+
+  # 2. Type check — mypy
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.11.2
+    hooks:
+      - id: mypy
+        additional_dependencies: []  # add your project's runtime deps here
+        # If you use Pydantic / SQLAlchemy / etc., add their mypy plugins
+
+  # 3. Build / test smoke — runs from local because pytest is project-specific
+  - repo: local
+    hooks:
+      - id: pytest-smoke
+        name: pytest (smoke)
+        entry: pytest -q --no-header --maxfail=1 -x
+        language: system
+        pass_filenames: false
+        always_run: true
+        # If tests are slow (> 10s on warm cache) consider scoping with
+        # `-m "not slow"` or moving full pytest to CI. The point of this
+        # hook is to fail fast, not run the whole suite.
+
+# ---------------------------------------------------------------------------
+# Variants — swap in if your project uses different tools
+# ---------------------------------------------------------------------------
+
+# Black instead of ruff-format
+# ----------------------------
+# - repo: https://github.com/psf/black
+#   rev: 24.10.0
+#   hooks:
+#     - id: black
+#       args: [--check]
+
+# flake8 instead of ruff (lint)
+# -----------------------------
+# - repo: https://github.com/pycqa/flake8
+#   rev: 7.1.1
+#   hooks:
+#     - id: flake8
+
+# pyright instead of mypy
+# -----------------------
+# - repo: local
+#   hooks:
+#     - id: pyright
+#       name: pyright
+#       entry: pyright
+#       language: system
+#       types: [python]
+
+# Poetry build smoke
+# ------------------
+# - repo: local
+#   hooks:
+#     - id: poetry-check
+#       name: poetry check
+#       entry: poetry check
+#       language: system
+#       pass_filenames: false
+
+# uv lock validation
+# ------------------
+# - repo: local
+#   hooks:
+#     - id: uv-lock
+#       name: uv lock --check
+#       entry: uv lock --check
+#       language: system
+#       pass_filenames: false

@@ -1,5 +1,5 @@
 {
-  "_description": "Snippets of scripts for package.json — copy the ones that fit into the project's root package.json. Names follow the convention the pre-commit hook expects (lint, typecheck, build, format:check).",
+  "_description": "Snippets of scripts for package.json — Node/TypeScript projects only. For non-Node stacks, equivalent task definitions go in pyproject.toml (Python), Makefile, justfile, mix.exs, Rakefile, or the relevant ecosystem's task runner. Names follow the convention the Node pre-commit hook expects (lint, typecheck, build, format:check). See ./pre-commit/README.md to pick the right pre-commit setup for your stack.",
 
   "_variants": {
     "node-yarn-turbo-monorepo": {
@@ -96,11 +96,11 @@
   },
 
   "_setup_steps": [
-    "1. Install husky: yarn add -D husky (or equivalent)",
+    "1. Install husky: yarn add -D husky (or equivalent for npm/pnpm/bun)",
     "2. Initialize husky: yarn husky (creates .husky/)",
-    "3. Copy assets/husky-pre-commit-check-only.sh to .husky/pre-commit",
+    "3. Copy assets/pre-commit/node-husky.sh to .husky/pre-commit",
     "4. chmod +x .husky/pre-commit",
-    "5. Add the scripts of the matching variant to the root package.json",
+    "5. Add the scripts of the matching variant from this file to the root package.json",
     "6. Create .prettierrc or prettier.config.js with the project config",
     "7. Create .prettierignore with what should not be formatted",
     "8. Test: edit a file, run a commit — the hook must run the 4 checks"

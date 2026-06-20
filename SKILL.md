@@ -15,8 +15,10 @@ description: |
   full lifecycle: discovery conversation (which concretizes the project type
   before any planning), master plan, phase docs with typed sections,
   CLAUDE.md as entry point with mandatory reading order, per-phase
-  CHANGELOG, husky check-only pre-commit, cross-phase audits when pivots
-  happen, and optional design handoff as an intermediate phase. Especially
+  CHANGELOG, check-only pre-commit hooks (per stack: husky for Node, the
+  pre-commit framework for Python, plain git hooks for anything else),
+  cross-phase audits when pivots happen, and optional design handoff as an
+  intermediate phase. Especially
   useful for websites, end-to-end products, large migrations, massive
   refactors, libraries from scratch, distributed services, or any project
   where the context won't fit in a single session.
@@ -93,8 +95,12 @@ between sessions.
 │       ├── phase-02-…
 │       ├── phase-02b-design-handoff.md   (optional, see design-handoff-integration.md)
 │       └── phase-NN-…
-└── .husky/
-    └── pre-commit                     Check-only: format check + lint + typecheck + build
+└── <pre-commit hook>                  Check-only: format check + lint + typecheck + build
+                                       — exact location/format depends on stack:
+                                         Node    → .husky/pre-commit
+                                         Python  → .pre-commit-config.yaml
+                                         Other   → .git/hooks/pre-commit
+                                       See assets/pre-commit/README.md for the picker.
 ```
 
 ## High-level workflow
@@ -231,14 +237,21 @@ and wires it as mandatory input for subsequent UI phases. Without this
 explicit sub-phase, components come out inconsistent with the approved
 design. Details in `references/design-handoff-integration.md`.
 
-## Husky check-only pre-commit
+## Check-only pre-commit hook
 
-Configure `.husky/pre-commit` to **verify** (without writing) four
-things before each commit: format check (no `--write`), lint, typecheck,
+Set up a pre-commit hook that **verifies** (without writing) four
+things before each commit: format check (no auto-fix), lint, typecheck,
 build. Letting the hook silently mutate files is one of the worst
 anti-patterns you can introduce: it masks real errors and normalizes
-invisible edits. The hook lives in
-`assets/husky-pre-commit-check-only.sh`, ready for `chmod +x`.
+invisible edits.
+
+The implementation differs per stack — Node uses husky, Python uses the
+`pre-commit` framework, anything else uses a plain `.git/hooks/pre-commit`
+script. Pick the matching option from `assets/pre-commit/README.md`,
+which contains the picker plus the three ready-to-copy variants
+(`node-husky.sh`, `python.yaml`, `plain.sh`).
+
+The check-only philosophy is what matters; the installer is just plumbing.
 
 ## Anti-patterns to avoid
 
@@ -280,10 +293,14 @@ This `SKILL.md` is the entry. To go deeper, open the right reference:
   has a separate design phase
 - **`references/decisions-log-template.md`** — when adding or closing
   decisions in the master plan
-- **`assets/husky-pre-commit-check-only.sh`** — when initializing the
-  repo
-- **`assets/package-scripts-snippets.json`** — for Node/yarn/pnpm
-  `scripts`
+- **`assets/pre-commit/README.md`** — when initializing the repo, to
+  pick the right pre-commit setup (Node / Python / anything else) and
+  copy the matching variant
+- **`assets/node-package-scripts.json`** — Node-only: for `package.json`
+  `scripts` snippets across common Node setups (Turborepo, single
+  package, Next.js, pnpm, Bun, library publish). Skip if your stack
+  isn't Node — equivalent task definitions live in `pyproject.toml`,
+  `Makefile`, `justfile`, etc.
 
 Don't open all references at once. Load progressively the one that fits
 what the conversation is about.

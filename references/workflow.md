@@ -193,9 +193,19 @@ Before spawning the first executable phase, the repo needs:
 - `docs/plans/README.md` with the navigable index
 - `docs/plans/00-overview.md`
 - `docs/plans/phase-NN-*.md` for each planned phase
-- `.husky/pre-commit` executable, from
-  `assets/husky-pre-commit-check-only.sh`
-- `package.json` minimum scripts (lint, typecheck, build, format:check)
+- A **check-only pre-commit hook** — pick the variant matching the
+  project's stack from `assets/pre-commit/README.md`:
+  - Node/TypeScript → husky (`assets/pre-commit/node-husky.sh` →
+    `.husky/pre-commit`)
+  - Python → pre-commit framework (`assets/pre-commit/python.yaml` →
+    `.pre-commit-config.yaml`, then `pre-commit install`)
+  - Anything else (Go, Rust, Ruby, Elixir, mixed-stack) →
+    `assets/pre-commit/plain.sh` → `.git/hooks/pre-commit`
+- For Node projects only: `package.json` with the minimum scripts the
+  husky hook expects (lint, typecheck, build, format:check). Snippets
+  per Node setup in `assets/node-package-scripts.json`. For non-Node
+  stacks, equivalent task definitions live in `pyproject.toml`,
+  `Makefile`, `justfile`, etc.
 
 These steps come **before** Phase 3 (the first executable one). Treat
 them as part of "Phase 2.5 — Bootstrap repo" if you want to formalize

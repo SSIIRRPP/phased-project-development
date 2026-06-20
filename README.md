@@ -121,8 +121,12 @@ phased-project-development/
 │   ├── design-handoff-integration.md              Optional intermediate phase
 │   └── decisions-log-template.md                  Open decisions log
 ├── assets/
-│   ├── husky-pre-commit-check-only.sh             Pre-commit hook
-│   └── package-scripts-snippets.json              package.json scripts
+│   ├── pre-commit/                                Check-only pre-commit, per stack
+│   │   ├── README.md                              Picker + philosophy
+│   │   ├── node-husky.sh                          Node/TS via husky
+│   │   ├── python.yaml                            Python via pre-commit framework
+│   │   └── plain.sh                               Anything else (Go, Rust, …)
+│   └── node-package-scripts.json                  package.json scripts (Node only)
 └── evals/
     └── evals.json                                 Test prompts
 ```

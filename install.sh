@@ -94,9 +94,9 @@ else
     ${DRY_RUN} || cp -R "${entry}" "${TARGET_DIR}/"
   done
 
-  # Make husky asset executable (cp -R preserves perms but be defensive)
-  if [[ -f "${TARGET_DIR}/assets/husky-pre-commit-check-only.sh" ]]; then
-    ${DRY_RUN} || chmod +x "${TARGET_DIR}/assets/husky-pre-commit-check-only.sh"
+  # Make pre-commit shell assets executable (cp -R preserves perms but be defensive)
+  if [[ -d "${TARGET_DIR}/assets/pre-commit" ]] && ! ${DRY_RUN}; then
+    find "${TARGET_DIR}/assets/pre-commit" -type f -name "*.sh" -exec chmod +x {} +
   fi
 fi
 
